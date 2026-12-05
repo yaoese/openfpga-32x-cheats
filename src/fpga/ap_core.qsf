@@ -309,7 +309,7 @@ set_global_assignment -name PHYSICAL_SYNTHESIS_COMBO_LOGIC_FOR_AREA ON
 set_global_assignment -name PLACEMENT_EFFORT_MULTIPLIER 2.0
 set_global_assignment -name QII_AUTO_PACKED_REGISTERS NORMAL
 set_global_assignment -name REMOVE_REDUNDANT_LOGIC_CELLS ON
-set_global_assignment -name SEED 1
+set_global_assignment -name SEED 3
 set_global_assignment -name SYNTH_GATED_CLOCK_CONVERSION ON
 
 # Fitter Assignments
@@ -782,7 +782,10 @@ set_global_assignment -name VHDL_FILE core/rtl/S32X_MiSTer/rtl/bram.vhd
 set_global_assignment -name VHDL_FILE core/rtl/S32X_MiSTer/rtl/mlab.vhd
 set_global_assignment -name VHDL_FILE core/rtl/S32X_MiSTer/rtl/CEGen.vhd
 set_global_assignment -name VHDL_FILE core/rtl/S32X_MiSTer/rtl/snd_mix.vhd
-set_global_assignment -name SYSTEMVERILOG_FILE core/rtl/S32X_MiSTer/rtl/cheatcodes.sv
+set_global_assignment -name SYSTEMVERILOG_FILE core/cheats/cheat_lookup16.sv
+set_global_assignment -name SYSTEMVERILOG_FILE core/cheats/cheat_data_loader.sv
+set_global_assignment -name SYSTEMVERILOG_FILE core/cheats/cheat_manager.sv
+set_global_assignment -name SYSTEMVERILOG_FILE core/cheats/pocket_cheats.sv
 set_global_assignment -name SYSTEMVERILOG_FILE core/rtl/S32X_MiSTer/rtl/cofi.sv
 set_global_assignment -name SDC_FILE core/core_constraints.sdc
 # SRAM (fb_sram.sv): registers in the I/O cells, so pin timing doesn't depend on fabric routing

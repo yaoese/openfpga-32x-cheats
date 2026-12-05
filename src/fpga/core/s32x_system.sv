@@ -28,6 +28,11 @@ module s32x_system
 	input         pll_locked,
 	input         reset,          // clk_sys domain, active high
 
+	// Cheats mod: MiSTer .gg codes on the 68000 data bus (clk_sys)
+	input         gg_reset,
+	input         gg_en,
+	input [128:0] gg_code,
+
 	// ROM loading (clk_sys domain)
 	input         rom_loading,    // high while the ROM data slot is being written
 	input         rom_wr,         // one write per 16-bit word, file byte order
@@ -353,9 +358,9 @@ gen gen
 	.OBJ_LIMIT_HIGH(sprite_high),
 
 	.MEM_RDY(~GEN_MEM_BUSY),
-	.GG_RESET(1'b0),
-	.GG_EN(1'b0),
-	.GG_CODE(129'd0),
+	.GG_RESET(gg_reset),
+	.GG_EN(~gg_en),
+	.GG_CODE(gg_code),
 	.GG_AVAILABLE(),
 
 	.PAUSE_EN(1'b0),

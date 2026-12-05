@@ -682,7 +682,35 @@ endfunction
     wire    [35:0]  memtest_status;
     wire            sys_aden;
 
+// Cheats mod: cheat file slot 12 (0x50000000), menu registers 0x300 / 0x400.
+    reg             rom_loading_d = 0;
+always @(posedge clk_sys) rom_loading_d <= rom_loading_s;
+    wire            cheats_enabled;
+    wire            gg_reset;
+    wire    [128:0] gg_code;
+pocket_cheats #(
+    .MODE_ADDR      ( 32'h00000300 ),
+    .SWITCH_BASE    ( 32'h00000400 ),
+    .MAX_CODES      ( 64 ),
+    .RESET_WAIT     ( 1100 )     // CODES_RAM clears 1024 entries
+) cheats (
+    .clk_74a                ( clk_74a ),
+    .clk_sys                ( clk_sys ),
+    .bridge_wr              ( bridge_wr ),
+    .bridge_endian_little   ( bridge_endian_little ),
+    .bridge_addr            ( bridge_addr ),
+    .bridge_wr_data         ( bridge_wr_data ),
+    .clear                  ( rom_loading_s & ~rom_loading_d ),
+    .hold                   ( 1'b0 ),
+    .cheats_enabled         ( cheats_enabled ),
+    .gg_reset               ( gg_reset ),
+    .gg_code                ( gg_code )
+);
+
 s32x_system system (
+    .gg_reset       ( gg_reset ),
+    .gg_en          ( cheats_enabled ),
+    .gg_code        ( gg_code ),
     .clk_sys        ( clk_sys ),
     .clk_ram        ( clk_ram ),
     .pll_locked     ( pll_locked_sys ),
